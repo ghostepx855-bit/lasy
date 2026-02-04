@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine for Malak 💖</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        font-family: 'Great Vibes', cursive;
+        background: linear-gradient(to bottom, #1a237e, #3f51b5); /* royal blue gradient */
+        position: relative;
+        color: black;
+    }
+
+    /* CSS Mist overlay without watermark */
+    #mist {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 70%);
+        animation: mistMove 20s linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes mistMove {
+        0% { background-position: 0 0; }
+        100% { background-position: 1000px 1000px; }
+    }
+
+    .section {
+        display: none;
+        opacity: 0;
+        height: 100vh;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 20px;
+        transition: opacity 1s ease;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+    }
+
+    .active {
+        display: flex;
+        opacity: 1;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 30px;
+    }
+
+    p {
+        font-size: 1.2em;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2em;
+        margin: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #ff6699;
+        color: white;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+    }
+
+    /* Gifts */
+    .gifts {
+        display: flex;
+        gap: 30px;
+        margin-top: 30px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .gift {
+        width: 120px;
+        height: 160px;
+        background: #fff0f5;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        perspective: 600px;
+    }
+
+    .gift:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .gift-inner {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+        position: relative;
+    }
+
+    .gift.flipped .gift-inner {
+        transform: rotateY(180deg);
+    }
+
+    .gift-front, .gift-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        border-radius: 15px;
+    }
+
+    .gift-front {
+        background: #fff0f5;
+        font-size: 3em; /* bigger emojis */
+    }
+
+    .gift-back {
+        background: #ffe6f0;
+        transform: rotateY(180deg);
+        color: #ff3366;
+        font-size: 1em;
+        padding: 10px;
+        text-align: center;
+    }
+
+    /* Floating hearts and swans */
+    .heart, .swan {
+        position: absolute;
+        pointer-events: none;
+        user-select: none;
+        animation: floatUp linear infinite;
+        z-index: 2;
+    }
+
+    .heart {
+        font-size: 20px;
+        color: #ff3366;
+    }
+
+    .swan {
+        font-size: 30px;
+        color: #fff;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) translateX(0); opacity: 1; }
+        80% { opacity: 1; }
+        100% { transform: translateY(-50px) translateX(50px); opacity: 0; }
+    }
+
+    /* Confetti */
+    .confetti {
+        position: absolute;
+        width: 10px;
+        height: 10px;
+        background: #ff3366;
+        z-index: 3;
+        pointer-events: none;
+        animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+        0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+
+    @media(max-width: 600px){
+        h1 { font-size: 2em; }
+        button { font-size: 1em; padding: 10px 20px; }
+        .gift { width: 100px; height: 140px; }
+        .gift-front { font-size: 2.5em; }
+    }
+
+</style>
+</head>
+<body>
+
+<div id="mist"></div>
+
+<!-- Section 1 -->
+<div id="section1" class="section active">
+    <h1>Malak, will you be my Valentine? 💖</h1>
+    <div>
+        <button id="yesBtn1">Yes</button>
+        <button id="noBtn1">No</button>
+    </div>
+</div>
+
+<!-- Section 2 -->
+<div id="section2" class="section">
+    <h1>Choose your mystery Valentine gift 💌</h1>
+    <div class="gifts">
+        <div class="gift" id="gift1">
+            <div class="gift-inner">
+                <div class="gift-front">🌸</div>
+                <div class="gift-back">Flowers for my beautiful little dove, Malak 💖</div>
+            </div>
+        </div>
+        <div class="gift" id="gift2">
+            <div class="gift-inner">
+                <div class="gift-front">🦢</div>
+                <div class="gift-back">I love you my beautiful Loki, Malak 💕</div>
+            </div>
+        </div>
+        <div class="gift" id="gift3">
+            <div class="gift-inner">
+                <div class="gift-front">💍</div>
+                <div class="gift-back">This can lead to our wedding day 💖</div>
+            </div>
+        </div>
+    </div>
+    <button id="selectGiftBtn" style="display:none;">Select this gift</button>
+</div>
+
+<!-- Section 3 -->
+<div id="section3" class="section">
+    <h1>Are you willing to make it official? 💖</h1>
+    <button id="finalYesBtn">Yes, I will be your Valentine</button>
+</div>
+
+<!-- Section 4 -->
+<div id="section4" class="section">
+    <h1>Congrats! 🎉</h1>
+    <p>I can't wait to celebrate with you my queen 👑</p>
+    <p style="margin-top:20px; font-size:1em; color:#000;">Malak, every moment with you fills my heart with joy. I love you more than words can say, and I’m so grateful to share this adventure called life with you. 💖</p>
+    <button id="restartBtn">Start Over</button>
+</div>
+
+<script>
+    // Floating hearts and swans
+    function createFloating() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '❤️';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+        document.body.appendChild(heart);
+
+        const swan = document.createElement('div');
+        swan.className = 'swan';
+        swan.textContent = '🦢';
+        swan.style.left = Math.random() * window.innerWidth + 'px';
+        swan.style.animationDuration = (8 + Math.random() * 5) + 's';
+        document.body.appendChild(swan);
+
+        setTimeout(() => { heart.remove(); swan.remove(); }, 12000);
+    }
+    setInterval(createFloating, 1000);
+
+    // Sections fade
+    const sections = {
+        1: document.getElementById('section1'),
+        2: document.getElementById('section2'),
+        3: document.getElementById('section3'),
+        4: document.getElementById('section4')
+    };
+
+    function showSection(current, next){
+        current.style.opacity = 0;
+        setTimeout(() => {
+            current.classList.remove('active');
+            next.classList.add('active');
+            setTimeout(() => { next.style.opacity = 1; }, 50);
+        }, 500);
+    }
+
+    // Section 1
+    const yesBtn1 = document.getElementById('yesBtn1');
+    const noBtn1 = document.getElementById('noBtn1');
+
+    yesBtn1.addEventListener('click', () => { showSection(sections[1], sections[2]); });
+    noBtn1.addEventListener('mouseenter', () => {
+        const x = Math.random() * (window.innerWidth - noBtn1.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn1.offsetHeight);
+        noBtn1.style.position = 'absolute';
+        noBtn1.style.left = x + 'px';
+        noBtn1.style.top = y + 'px';
+    });
+
+    // Gifts
+    const gifts = document.querySelectorAll('.gift');
+    const selectGiftBtn = document.getElementById('selectGiftBtn');
+    let selectedGift = null;
+
+    gifts.forEach(gift => {
+        gift.addEventListener('click', () => {
+            gift.classList.add('flipped');
+            gifts.forEach(g => { if(g !== gift) g.classList.remove('flipped'); });
+            selectedGift = gift;
+            selectGiftBtn.style.display = 'inline-block';
+        });
+    });
+
+    selectGiftBtn.addEventListener('click', () => { if(selectedGift) showSection(sections[2], sections[3]); });
+
+    // Final Yes
+    const finalYesBtn = document.getElementById('finalYesBtn');
+    finalYesBtn.addEventListener('click', () => {
+        showSection(sections[3], sections[4]);
+        triggerHeartRain();
+        triggerConfetti();
+    });
+
+    // Restart
+    const restartBtn = document.getElementById('restartBtn');
+    restartBtn.addEventListener('click', () => {
+        gifts.forEach(g => g.classList.remove('flipped'));
+        selectGiftBtn.style.display = 'none';
+        showSection(sections[4], sections[1]);
+    });
+
+    // Confetti
+    function triggerConfetti(){
+        for(let i=0;i<100;i++){
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random()*window.innerWidth+'px';
+            confetti.style.background = ['#ff3366','#fff','#ffcc00','#ff6699'][Math.floor(Math.random()*4)];
+            confetti.style.animationDuration = (3+Math.random()*2)+'s';
+            document.body.appendChild(confetti);
+            setTimeout(()=>{ confetti.remove(); }, 3000);
+        }
+    }
+
+    // Heart rain at final page
+    function triggerHeartRain(){
+        for(let i=0;i<50;i++){
+            const heart = document.createElement('div');
+            heart.className='heart';
+            heart.textContent='❤️';
+            heart.style.left = Math.random()*window.innerWidth+'px';
+            heart.style.fontSize = (10+Math.random()*30)+'px';
+            heart.style.animationDuration = (3+Math.random()*2)+'s';
+            document.body.appendChild(heart);
+            setTimeout(()=>{ heart.remove(); }, 5000);
+        }
+    }
+
+</script>
+</body>
+</html>
